@@ -1,0 +1,109 @@
+.button {
+  --btn-color: var(--color-primary);
+
+  position: relative;
+  height: var(--btn-height);
+  padding: 0 var(--btn-padding-x);
+  font-size: var(--btn-font-size);
+  font-weight: var(--weight-medium);
+  color: var(--btn-color);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    box-shadow var(--duration-fast);
+  white-space: nowrap;
+}
+
+/* 포커스 링도 버튼 색을 따라감 */
+.button:focus-visible {
+  outline-color: var(--btn-color);
+}
+
+/* ---------- Variant ---------- */
+
+.button[data-variant="text"]:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--btn-color) 10%, transparent);
+}
+.button[data-variant="outlined"] {
+  border-color: color-mix(in srgb, var(--btn-color) 70%, transparent);
+}
+.button[data-variant="outlined"]:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--btn-color) 5%, transparent);
+  border-color: var(--btn-color);
+}
+.button[data-variant="contained"] {
+  color: var(--color-text-inverse);
+  background-color: var(--btn-color);
+}
+.button[data-variant="contained"]:hover:not(:disabled) {
+  box-shadow: var(--shadow-sm);
+  background-color: color-mix(in srgb, var(--btn-color) 85%, black);
+}
+
+/* ---------- Color ---------- */
+.button[data-color="success"] {
+  --btn-color: var(--color-success);
+}
+.button[data-color="warning"] {
+  --btn-color: var(--color-warning);
+}
+.button[data-color="danger"] {
+  --btn-color: var(--color-danger);
+}
+
+/* ---------- Size ---------- */
+.button[data-size="sm"] {
+  --btn-height: 28px;
+  --btn-padding-x: var(--space-2);
+  --btn-font-size: var(--text-xs);
+}
+.button[data-size="md"] {
+  --btn-height: 36px;
+  --btn-padding-x: var(--space-4);
+  --btn-font-size: var(--text-sm);
+}
+.button[data-size="lg"] {
+  --btn-height: 44px;
+  --btn-padding-x: var(--space-5);
+  --btn-font-size: var(--text-md);
+}
+
+/* ---------- Loading ---------- */
+.button[aria-busy="true"] .content {
+  visibility: hidden;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1.5s !important;
+  }
+}
+
+/* ---------- Disabled ---------- */
+.button:disabled {
+  cursor: default;
+}
+.button:disabled:not([aria-busy]) {
+  opacity: 0.5;
+}
