@@ -102,7 +102,7 @@
 
 /* ---------- Disabled ---------- */
 .button:disabled {
-  cursor: default;
+  cursor: not-allowed;
 }
 .button:disabled:not([aria-busy]) {
   opacity: 0.5;

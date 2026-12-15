@@ -36,13 +36,14 @@ interface ButtonProps extends ComponentProps<"button"> {
 
 - 스타일 선택 기준
 
-  | 표현할 것 | 방법 | 예 |
-  | --- | --- | --- |
-  | 요소의 정체 (버튼인지, 라벨인지, 스피너인지) | 클래스 | `.button`, `.content`, `.spinner` |
-  | 옵션 (어떤 variant인지, 어떤 size인지) | `data-*` | `data-variant="contained"` |
-  | 의미 있는 상태 (로딩 중, 펼쳐짐, 선택됨, 잘못된 입력) | `aria-*` | `aria-busy`, `aria-expanded` |
+  | 표현할 것                                             | 방법     | 예                                |
+  | ----------------------------------------------------- | -------- | --------------------------------- |
+  | 요소의 정체 (버튼인지, 라벨인지, 스피너인지)          | 클래스   | `.button`, `.content`, `.spinner` |
+  | 옵션 (어떤 variant인지, 어떤 size인지)                | `data-*` | `data-variant="contained"`        |
+  | 의미 있는 상태 (로딩 중, 펼쳐짐, 선택됨, 잘못된 입력) | `aria-*` | `aria-busy`, `aria-expanded`      |
 
   처음엔 `styles[variant]`처럼 클래스로 옵션을 골랐는데, 값이 어긋나면 조용히 `undefined` 클래스가 됐다. 그래서 옵션은 **`data-*`** 로 바꿨다. 개발자 도구에서 값이 그대로 보이고, `aria-*`와 같은 속성 선택자로 스타일 방식이 통일된다.
+
 - color는 CSS 변수(`--btn-color`)만 정하고, variant는 그 변수를 **어디에 쓸지**만 정한다 → 7개 규칙으로 12가지 조합. size도 같은 방식으로 `--btn-height`, `--btn-padding-x`, `--btn-font-size`만 바꾼다.
 - `color-mix(in srgb, 색 10%, transparent)`로 hover용 연한 색 / 진한 색을 변수 하나에서 만든다.
 - hover는 `:hover:not(:disabled)`로 비활성 버튼에서 반응하지 않게.
@@ -63,14 +64,14 @@ interface ButtonProps extends ComponentProps<"button"> {
 
 ## 결정한 것
 
-| 항목 | 결정 | 이유 |
-| --- | --- | --- |
-| 스타일 방식 | `data-*` | variant·size는 "옵션"이므로. 개발자 도구에서 바로 보이고 `aria-*`와 같은 속성 선택자로 통일 |
-| disabled 커서 | `default` | 흐린 모양만으로 비활성이 충분히 전달됨 |
-| loading 커서 | `default` | 스피너가 이미 있어서 `progress` 커서까지 쓰면 이중 표현이라 어지러움 |
-| loading 투명도 | 1 (흐리지 않음) | "비활성"과 "작업 중"은 다른 상태 |
-| 줄바꿈 | `white-space: nowrap` | 너비를 고정하지 않아도 부모(flex 등)가 좁으면 버튼이 줄어들며 줄바꿈된다. 한글은 띄어쓰기 없이도 글자 단위로 쪼개져서, 고정 높이 밖으로 글자가 삐져나왔다 (직접 확인) |
-| `cx` 타입 | `string \| undefined`만 | 필요할 때 넓힌다. 조건부 클래스(`cond && styles.x`)를 쓰게 되면 `false \| null` 추가 |
+| 항목           | 결정                    | 이유                                                                                                                                                                  |
+| -------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 스타일 방식    | `data-*`                | variant·size는 "옵션"이므로. 개발자 도구에서 바로 보이고 `aria-*`와 같은 속성 선택자로 통일                                                                           |
+| disabled 커서  | `not-allowed`           | 기본 화살표 커서만 두면 클릭할 수 있을 것처럼 보임. 처음엔 `default`였는데 Input과 나란히 두니 커서가 달라서 맞춤                                                     |
+| loading 커서   | `default`               | 스피너가 이미 있어서 `progress` 커서까지 쓰면 이중 표현이라 어지러움                                                                                                  |
+| loading 투명도 | 1 (흐리지 않음)         | "비활성"과 "작업 중"은 다른 상태                                                                                                                                      |
+| 줄바꿈         | `white-space: nowrap`   | 너비를 고정하지 않아도 부모(flex 등)가 좁으면 버튼이 줄어들며 줄바꿈된다. 한글은 띄어쓰기 없이도 글자 단위로 쪼개져서, 고정 높이 밖으로 글자가 삐져나왔다 (직접 확인) |
+| `cx` 타입      | `string \| undefined`만 | 필요할 때 넓힌다. 조건부 클래스(`cond && styles.x`)를 쓰게 되면 `false \| null` 추가                                                                                  |
 
 ## 다음에 해볼 것
 

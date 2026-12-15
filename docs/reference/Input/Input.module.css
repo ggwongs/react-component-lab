@@ -1,0 +1,92 @@
+/* 참고용 구현 (Claude 버전) */
+
+/* ---------- 틀: 라벨 + 입력칸 + 메시지 ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.footer {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* 메시지가 없어도 글자 수는 항상 오른쪽 끝에 */
+.counter {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 입력칸 공통 (input, textarea) ---------- */
+.control {
+  --control-color: var(--color-border-strong);
+
+  width: 100%;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--control-color);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-fast);
+}
+
+.control::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.control:focus-visible {
+  --control-color: var(--color-primary);
+
+  outline: 2px solid color-mix(in srgb, var(--control-color) 35%, transparent);
+  outline-offset: 0;
+}
+
+/* :focus-visible보다 아래에 둬서 포커스 중에도 빨간색 유지 */
+.control[aria-invalid="true"] {
+  --control-color: var(--color-danger);
+}
+.control[aria-invalid="true"] + .footer .message {
+  color: var(--color-danger);
+}
+
+.control:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ---------- Input: 높이를 고정해 Button과 나란히 맞춘다 ---------- */
+.input {
+  height: var(--input-height);
+  padding: 0 var(--input-padding-x);
+  font-size: var(--input-font-size);
+}
+.input[data-size="sm"] {
+  --input-height: 28px;
+  --input-padding-x: var(--space-2);
+  --input-font-size: var(--text-xs);
+}
+.input[data-size="md"] {
+  --input-height: 36px;
+  --input-padding-x: var(--space-3);
+  --input-font-size: var(--text-sm);
+}
+.input[data-size="lg"] {
+  --input-height: 44px;
+  --input-padding-x: var(--space-4);
+  --input-font-size: var(--text-md);
+}
+
+/* ---------- Textarea: 높이는 rows가 정하고, 세로로만 늘릴 수 있다 ---------- */
+.textarea {
+  min-height: 36px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  resize: vertical;
+}

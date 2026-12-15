@@ -47,8 +47,9 @@ export const registry: RegistryItem[] = [
     name: "Input / Textarea",
     description: "Controlled vs Uncontrolled, ref 전달",
     level: 1,
-    status: "todo",
+    status: "done",
     essential: true,
+    demo: lazy(() => import("./components/Input/Input.demo")),
   },
   {
     id: "checkbox",

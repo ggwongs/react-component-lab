@@ -1,0 +1,80 @@
+.inputWrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.input {
+  --border-color: var(--color-border);
+
+  height: var(--input-height);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-size: var(--input-font-size);
+  outline: none;
+}
+.input:focus-visible {
+  --border-color: var(--color-primary);
+  box-shadow: 0 0 2px var(--border-color);
+}
+.input[aria-invalid="true"] {
+  --border-color: var(--color-danger);
+}
+.input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ---------- SIZE ---------- */
+.input[data-size="sm"] {
+  --input-height: 28px;
+  --input-font-size: var(--text-sm);
+}
+.input[data-size="md"] {
+  --input-height: 36px;
+  --input-font-size: var(--text-md);
+}
+.input[data-size="lg"] {
+  --input-height: 44px;
+  --input-font-size: var(--text-lg);
+}
+
+/* ---------- LABEL ---------- */
+.label {
+  font-size: var(--text-sm);
+}
+
+/* ---------- HELP TEXT ---------- */
+.message {
+  --message-text-color: var(--color-text-muted);
+
+  font-size: var(--text-sm);
+  color: var(--message-text-color);
+}
+
+.input[aria-invalid="true"] + .message {
+  --message-text-color: var(--color-danger);
+}
+
+/* ---------- TEXTAREA ---------- */
+.textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.input[aria-invalid="true"] + .footer .message {
+  --message-text-color: var(--color-danger);
+}
+
+.footer {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.counter {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
